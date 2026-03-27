@@ -9,9 +9,15 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      theme: ThemeData(primaryColor: Color(0xFFF003156)),
+      theme: ThemeData(
+        appBarTheme: AppBarTheme(
+          backgroundColor: Colors.white,
+          surfaceTintColor: Colors.transparent,
+          elevation: 0,
+        ),
+      ),
       debugShowCheckedModeBanner: false,
-      title: 'BANK MACRO',
+      title: 'NARANJA X',
       localizationsDelegates: [],
       supportedLocales: [const Locale('en'), const Locale('es')],
       home: HomePage(),

@@ -20,15 +20,6 @@ class _HomePageState extends State<HomePage> {
 
   String selectedLogo = "assets/1.png";
 
-  List<String> items = [
-    "Varios",
-    "Factura",
-    "Cuota",
-    "Alquiler",
-    "Haberes",
-    "Seguro",
-  ];
-
   String? selectedItem = "Varios";
 
   @override
@@ -48,14 +39,21 @@ class _HomePageState extends State<HomePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text("Transferencia a otros"),
-        backgroundColor: Color(0xFF003156),
+        title: Text(
+          "NARANJA X",
+          style: TextStyle(
+            color: Colors.white,
+            fontWeight: FontWeight.w500,
+            fontSize: 20,
+          ),
+        ),
+        backgroundColor: Color.fromARGB(255, 232, 84, 16),
       ),
       body: Padding(
         padding: const EdgeInsets.all(10.0),
         child: ListView(
           children: [
-            buildField("ALIAS DESTINO", TextInputType.text, _alias),
+            buildField("MONTO A PAGAR", TextInputType.number, _dinero),
             buildField("CBU/CVU DESTINO", TextInputType.number, _cbu),
             buildField(
               "NOMBRE BENEFICIARIO",
@@ -73,7 +71,7 @@ class _HomePageState extends State<HomePage> {
                 GestureDetector(
                   onTap: () {
                     setState(() {
-                      selectedLogo = "assets/1.png";
+                      selectedLogo = "assets/5.png";
                       _banco.text = "Naranja X";
                     });
                   },
@@ -81,19 +79,19 @@ class _HomePageState extends State<HomePage> {
                     padding: EdgeInsets.all(4),
                     decoration: BoxDecoration(
                       border: Border.all(
-                        color: selectedLogo == "assets/1.png"
+                        color: selectedLogo == "assets/5.png"
                             ? Colors.blue
                             : Colors.transparent,
                         width: 2,
                       ),
                       borderRadius: BorderRadius.circular(10),
                     ),
-                    child: Image.asset("assets/1.png", width: 50),
+                    child: Image.asset("assets/5.png", width: 50),
                   ),
                 ),
 
                 SizedBox(width: 10),
-
+                ///////////////////////////////////ICONS BANKS/////////////////////////////////////
                 GestureDetector(
                   onTap: () {
                     setState(() {
@@ -115,32 +113,85 @@ class _HomePageState extends State<HomePage> {
                     child: Image.asset("assets/2.png", width: 50),
                   ),
                 ),
+
+                GestureDetector(
+                  onTap: () {
+                    setState(() {
+                      selectedLogo = "assets/4.png";
+                      _banco.text = "Otro Banco";
+                    });
+                  },
+                  child: Container(
+                    padding: EdgeInsets.all(4),
+                    decoration: BoxDecoration(
+                      border: Border.all(
+                        color: selectedLogo == "assets/4.png"
+                            ? Colors.blue
+                            : Colors.transparent,
+                        width: 2,
+                      ),
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: Image.asset("assets/4.png", width: 50),
+                  ),
+                ),
+
+                GestureDetector(
+                  onTap: () {
+                    setState(() {
+                      selectedLogo = "assets/6.png";
+                      _banco.text = "Otro Banco";
+                    });
+                  },
+                  child: Container(
+                    padding: EdgeInsets.all(4),
+                    decoration: BoxDecoration(
+                      border: Border.all(
+                        color: selectedLogo == "assets/6.png"
+                            ? Colors.blue
+                            : Colors.transparent,
+                        width: 2,
+                      ),
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: Image.asset("assets/6.png", width: 50),
+                  ),
+                ),
+                GestureDetector(
+                  onTap: () {
+                    setState(() {
+                      selectedLogo = "assets/7.png";
+                      _banco.text = "Otro Banco";
+                    });
+                  },
+                  child: Container(
+                    padding: EdgeInsets.all(4),
+                    decoration: BoxDecoration(
+                      border: Border.all(
+                        color: selectedLogo == "assets/7.png"
+                            ? Colors.blue
+                            : Colors.transparent,
+                        width: 2,
+                      ),
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: Image.asset("assets/7.png", width: 50),
+                  ),
+                ),
               ],
             ),
-
-            Text("Concepto"),
-            DropdownButton(
-              isExpanded: true,
-              value: selectedItem,
-              items: items
-                  .map(
-                    (item) => DropdownMenuItem(value: item, child: Text(item)),
-                  )
-                  .toList(),
-              onChanged: (item) => setState(() => selectedItem = item),
-            ),
-
-            TextField(
-              controller: _referencia,
-              decoration: InputDecoration(hintText: "Referencia (Opcional)"),
-            ),
-
-            buildField("IMPORTE", TextInputType.number, _dinero),
-            buildField("SALDO CUENTA", TextInputType.number, _saldocuenta),
 
             SizedBox(height: 20),
 
             ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Color(0xFFFF6A00), // 🟠 naranja
+                foregroundColor: Colors.white, // ⚪ texto blanco
+                minimumSize: Size(double.infinity, 50), // ancho completo
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10),
+                ),
+              ),
               onPressed: () {
                 Navigator.push(
                   context,
@@ -160,7 +211,19 @@ class _HomePageState extends State<HomePage> {
                   ),
                 );
               },
-              child: Text("Continuar"),
+              child: Text("TRANSFERIR"),
+            ),
+
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(Icons.verified, size: 30, color: Colors.grey),
+                SizedBox(width: 5),
+                Text(
+                  "App creada por @LUKGTZ (Luciano Gutierrez)",
+                  style: TextStyle(color: Colors.grey, fontSize: 12),
+                ),
+              ],
             ),
           ],
         ),

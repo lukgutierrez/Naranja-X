@@ -76,7 +76,11 @@ class _ComprobanteState extends State<Comprobante> {
         backgroundColor: Colors.white,
         title: Text(
           "Comprobante",
-          style: TextStyle(color: Colors.black, fontWeight: FontWeight.w500),
+          style: TextStyle(
+            color: Colors.black,
+            fontWeight: FontWeight.w500,
+            fontSize: 20,
+          ),
         ),
         iconTheme: IconThemeData(color: Colors.deepPurple),
       ),
@@ -100,12 +104,43 @@ class _ComprobanteState extends State<Comprobante> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text("Enviaste"),
                 Text(
-                  "\$ ${widget.dinero}",
-                  style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
+                  "Enviaste",
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
                 ),
-                Text(getFechaActual(), style: TextStyle(color: Colors.grey)),
+                SizedBox(height: 5),
+                RichText(
+                  text: TextSpan(
+                    style: TextStyle(color: Colors.black),
+                    children: [
+                      TextSpan(text: "\$ ", style: TextStyle(fontSize: 20)),
+                      TextSpan(
+                        text: widget.dinero, // 👈 solo el número
+                        style: TextStyle(
+                          fontSize: 28,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      WidgetSpan(
+                        child: Transform.translate(
+                          offset: Offset(2, -10),
+                          child: Text(
+                            "00", // 👈 SIEMPRE FIJO
+                            style: TextStyle(
+                              fontSize: 14,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                SizedBox(height: 5),
+                Text(
+                  getFechaActual(),
+                  style: TextStyle(color: Colors.grey,fontWeight: FontWeight.w500, fontSize: 12),
+                ),
               ],
             ),
           ),
@@ -116,8 +151,8 @@ class _ComprobanteState extends State<Comprobante> {
             "Cuenta origen",
             "Luciano Agustin Gutierrez",
             "Naranja X",
-            "4530000800016266857830",
-            "20-42605752-3",
+            "4530000800016266337830",
+            "20-42789843-3",
             false,
           ),
 
@@ -140,10 +175,21 @@ class _ComprobanteState extends State<Comprobante> {
               children: [
                 Text(
                   "Información de la operación",
-                  style: TextStyle(fontWeight: FontWeight.bold),
+                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
                 ),
-                Text("Código de transacción"),
-                Text("fb81fe19-41cd-48e3-acb5-faf712a8640d"),
+                SizedBox(height: 5),
+                Text(
+                  "Código de transacción",
+                  style: TextStyle(
+                    color: Colors.grey,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+                SizedBox(height: 5),
+                Text(
+                  "fb81fe19-41cd-48e3-acb5-faf712a8640d",
+                  style: TextStyle(color: Colors.black, fontSize: 15),
+                ),
               ],
             ),
           ),
@@ -153,7 +199,7 @@ class _ComprobanteState extends State<Comprobante> {
           /// TEXTO LEGAL
           Text(
             "Naranja Digital Compañía Financiera S.A.U es una entidad financiera autorizada por el Banco Central de la República Argentina. Los fondos en las cuentas están garantizados conforme las normas aplicables. Términos y condiciones en Naranja X.",
-            style: TextStyle(fontSize: 12, color: Colors.grey.shade700),
+            style: TextStyle(fontSize: 11, color: Colors.grey.shade700),
           ),
         ],
       ),
@@ -183,17 +229,17 @@ class _ComprobanteState extends State<Comprobante> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(titulo, style: TextStyle(fontWeight: FontWeight.bold)),
+          Text(
+            titulo,
+            style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+          ),
           SizedBox(height: 10),
 
           Row(
             children: [
               isDestino
-                  ? Image.asset(widget.logoDestino, width: 40)
-                  : CircleAvatar(
-                      backgroundColor: Colors.deepOrange,
-                      child: Text("NX"),
-                    ),
+                  ? Image.asset(widget.logoDestino, width: 50)
+                  : Image.asset("assets/2.png", width: 50),
               SizedBox(width: 10),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -207,12 +253,18 @@ class _ComprobanteState extends State<Comprobante> {
 
           SizedBox(height: 10),
 
-          Text("CBU"),
+          Text(
+            "CBU",
+            style: TextStyle(color: Colors.grey, fontWeight: FontWeight.w500),
+          ),
           Text(cbu),
 
           SizedBox(height: 5),
 
-          Text("CUIL"),
+          Text(
+            "CUIL",
+            style: TextStyle(color: Colors.grey, fontWeight: FontWeight.w500),
+          ),
           Text(cuil),
         ],
       ),
